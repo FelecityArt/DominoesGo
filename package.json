@@ -1,0 +1,15 @@
+{
+  "name": "dominoesgo",
+  "version": "1.0.0",
+  "description": "Four-player Jamaican dominoes with an AI that infers hidden hands and searches by Monte Carlo playouts",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "eval": "node eval/evaluate.js 2000 300",
+    "eval:quick": "node eval/evaluate.js 200 300",
+    "eval:more": "node eval/evaluate.js 2000 300 more"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

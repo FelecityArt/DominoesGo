@@ -1,0 +1,93 @@
+{
+  "set": "main",
+  "deals": 2000,
+  "worlds": 300,
+  "date": "2026-12-23",
+  "matchups": [
+    {
+      "a": "hard",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2910,
+      "bWins": 1055,
+      "draws": 35,
+      "blocked": 817,
+      "aRate": 0.733921815889029,
+      "ci": [
+        0.7206844489179668,
+        0.7471003530005043
+      ],
+      "seconds": 43.801495918
+    },
+    {
+      "a": "hard",
+      "b": "easy",
+      "hands": 4000,
+      "aWins": 2902,
+      "bWins": 1058,
+      "draws": 40,
+      "blocked": 929,
+      "aRate": 0.7328282828282828,
+      "ci": [
+        0.7197774405665149,
+        0.7455785750378979
+      ],
+      "seconds": 42.729472877
+    },
+    {
+      "a": "medium",
+      "b": "easy",
+      "hands": 4000,
+      "aWins": 2054,
+      "bWins": 1879,
+      "draws": 67,
+      "blocked": 977,
+      "aRate": 0.5222476481057716,
+      "ci": [
+        0.5073566717402334,
+        0.5368956743002544
+      ],
+      "seconds": 0.14520955899999535
+    },
+    {
+      "a": "hard",
+      "b": "hardNoInfer",
+      "hands": 4000,
+      "aWins": 2040,
+      "bWins": 1923,
+      "draws": 37,
+      "blocked": 785,
+      "aRate": 0.5147615442846328,
+      "ci": [
+        0.5044292584155909,
+        0.5253164556962026
+      ],
+      "seconds": 77.87073494799998
+    }
+  ],
+  "timing": {
+    "hard": {
+      "decisions": 85527,
+      "msPerDecision": 1.4709284134951275,
+      "rolloutsPerDecision": 842.2533235118734,
+      "guesses": 25658100,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    },
+    "medium": {
+      "decisions": 54619,
+      "msPerDecision": 0.000276945202196444,
+      "rolloutsPerDecision": 0
+    },
+    "easy": {
+      "decisions": 54974,
+      "msPerDecision": 0.0001927847891756802,
+      "rolloutsPerDecision": 0
+    },
+    "hardNoInfer": {
+      "decisions": 27295,
+      "msPerDecision": 1.3881650089026802,
+      "rolloutsPerDecision": 839.5713500641143
+    }
+  }
+}

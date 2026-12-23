@@ -1,0 +1,165 @@
+{
+  "set": "more",
+  "deals": 2000,
+  "worlds": 300,
+  "date": "2026-12-23",
+  "matchups": [
+    {
+      "a": "hard",
+      "b": "heuristic",
+      "hands": 4000,
+      "aWins": 2647,
+      "bWins": 1320,
+      "draws": 33,
+      "blocked": 748,
+      "aRate": 0.6672548525334006,
+      "ci": [
+        0.6532258064516129,
+        0.6810279667422524
+      ],
+      "seconds": 41.231035268
+    },
+    {
+      "a": "heuristic",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2118,
+      "bWins": 1837,
+      "draws": 45,
+      "blocked": 835,
+      "aRate": 0.5355246523388116,
+      "ci": [
+        0.5207700101317123,
+        0.5503033367037411
+      ],
+      "seconds": 0.1534100430000035
+    },
+    {
+      "a": "hard10",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2600,
+      "bWins": 1346,
+      "draws": 54,
+      "blocked": 919,
+      "aRate": 0.6588950836289914,
+      "ci": [
+        0.6450304259634888,
+        0.6730915546538169
+      ],
+      "seconds": 1.6416997740000006
+    },
+    {
+      "a": "hard50",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2804,
+      "bWins": 1158,
+      "draws": 38,
+      "blocked": 805,
+      "aRate": 0.7077233720343261,
+      "ci": [
+        0.6938981341401916,
+        0.7215636822194199
+      ],
+      "seconds": 7.293124497999997
+    },
+    {
+      "a": "hard150",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2883,
+      "bWins": 1085,
+      "draws": 32,
+      "blocked": 790,
+      "aRate": 0.7265625,
+      "ci": [
+        0.7132761231701161,
+        0.7398537937988404
+      ],
+      "seconds": 21.539651423000002
+    },
+    {
+      "a": "hard",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2910,
+      "bWins": 1055,
+      "draws": 35,
+      "blocked": 817,
+      "aRate": 0.733921815889029,
+      "ci": [
+        0.7206844489179668,
+        0.7471003530005043
+      ],
+      "seconds": 44.775643976000005
+    },
+    {
+      "a": "hard1000",
+      "b": "medium",
+      "hands": 4000,
+      "aWins": 2996,
+      "bWins": 976,
+      "draws": 28,
+      "blocked": 854,
+      "aRate": 0.7542799597180262,
+      "ci": [
+        0.7413185707096125,
+        0.7670440251572327
+      ],
+      "seconds": 143.982174398
+    }
+  ],
+  "timing": {
+    "hard": {
+      "decisions": 57678,
+      "msPerDecision": 1.480026179253807,
+      "rolloutsPerDecision": 836.1385623634661,
+      "guesses": 17303400,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    },
+    "heuristic": {
+      "decisions": 56485,
+      "msPerDecision": 0.0007977816057464019,
+      "rolloutsPerDecision": 0
+    },
+    "medium": {
+      "decisions": 161283,
+      "msPerDecision": 0.00026149708895615616,
+      "rolloutsPerDecision": 0
+    },
+    "hard10": {
+      "decisions": 28987,
+      "msPerDecision": 0.05173936447374368,
+      "rolloutsPerDecision": 28.16952426950012,
+      "guesses": 289870,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    },
+    "hard50": {
+      "decisions": 29059,
+      "msPerDecision": 0.24586255566262513,
+      "rolloutsPerDecision": 140.66038060497607,
+      "guesses": 1452950,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    },
+    "hard150": {
+      "decisions": 29126,
+      "msPerDecision": 0.7289483860124939,
+      "rolloutsPerDecision": 422.4009476069491,
+      "guesses": 4368900,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    },
+    "hard1000": {
+      "decisions": 29331,
+      "msPerDecision": 4.900489894207528,
+      "rolloutsPerDecision": 2809.859875217347,
+      "guesses": 29331000,
+      "guessesIgnoringPasses": 0,
+      "failedGuesses": 0
+    }
+  }
+}

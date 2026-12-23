@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DominoesGo — Jamaican Dominoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="room">
+    <header id="hud">
+      <div class="brand">Dominoes<b>Go</b><span class="brand-die" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <nav class="hud-actions">
+        <button id="btnRules" class="btn chunky" type="button"><span class="ic">?</span> RULES</button>
+        <button id="btnSetup" class="btn chunky" type="button"><span class="ic">+</span> NEW</button>
+        <button id="btnOptions" class="btn chunky square" type="button" aria-label="Options" title="Options">&#9881;</button>
+      </nav>
+      <div class="hud-right" id="hudMode"></div>
+    </header>
+
+    <main id="stage">
+      <div id="table">
+        <div id="scoreboard"></div>
+        <div id="surface">
+          <section class="seat" id="seat2" data-pos="top"></section>
+          <section class="seat" id="seat3" data-pos="left"></section>
+          <div id="boardArea">
+            <div id="decor" aria-hidden="true"></div>
+            <div id="board"></div>
+            <div id="ticker"></div>
+            <div id="status"></div>
+          </div>
+          <section class="seat" id="seat1" data-pos="right"></section>
+          <section class="seat" id="seat0" data-pos="bottom"></section>
+        </div>
+      </div>
+    </main>
+
+    <footer id="foot">
+      <button id="btnDark" class="foot-btn" type="button" aria-label="Darker table" title="Darker table">&#9790;</button>
+      <label class="zoom" title="Domino size">
+        <span aria-hidden="true">&minus;</span>
+        <input type="range" id="zoom" min="7" max="13" value="10" aria-label="Domino size">
+        <output id="zoomOut">10</output>
+        <span aria-hidden="true">+</span>
+      </label>
+      <span class="foot-title">Jamaican Dominoes</span>
+    </footer>
+  </div>
+
+  <!-- slam hand, shockwave and dust live here, above the table -->
+  <div id="fx"></div>
+
+  <div id="banner" hidden>
+    <div class="card banner">
+      <div class="banner-kicker" id="bKicker"></div>
+      <h1 id="bTitle">DOMINO!</h1>
+      <p id="bSub"></p>
+      <div id="bScore"></div>
+      <div class="banner-actions">
+        <button id="bAlt" class="btn outline" type="button">Setup</button>
+        <button id="bNext" class="btn primary" type="button">Next hand</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rules" hidden>
+    <div class="card rules-card" role="dialog" aria-labelledby="rulesTitle">
+      <h3 id="rulesTitle">HOUSE RULES</h3>
+      <ul>
+        <li>Double-six set, four players, 7 dominoes each, no boneyard.</li>
+        <li>Every hand: whoever holds the 6|6 leads it.</li>
+        <li>Can't match either end? Pass.</li>
+        <li>First to play all their dominoes wins the hand. Domino!</li>
+        <li>Blocked game: lowest pip count wins. A tie between opposing sides scores nothing.</li>
+        <li>Each hand won is one point. First side to the target takes the match.</li>
+      </ul>
+      <h3>THE AI PLAYERS</h3>
+      <ul>
+        <li><b>Easy</b> plays a random legal domino.</li>
+        <li><b>Medium</b> always dumps its heaviest playable domino (our baseline).</li>
+        <li><b>Hard</b> reads every pass as evidence, samples the hidden hands that fit it, and plays out each candidate move hundreds of times (Bayesian inference + Monte Carlo search).</li>
+      </ul>
+      <div class="modal-actions center"><button type="button" id="rulesClose" class="btn primary">GOT IT</button></div>
+    </div>
+  </div>
+
+  <div id="setup">
+    <form class="card modal" id="setupForm">
+      <h3>GAME MODE</h3>
+      <div class="seg" data-group="mode">
+        <label><input type="radio" name="mode" value="partner" checked><span>PARTNERS</span></label>
+        <label><input type="radio" name="mode" value="solo"><span>SOLO</span></label>
+      </div>
+      <p class="blurb" id="modeBlurb"></p>
+
+      <h3>DIFFICULTY</h3>
+      <div class="seg" data-group="diff">
+        <label><input type="radio" name="diff" value="random"><span>EASY</span></label>
+        <label><input type="radio" name="diff" value="greedy"><span>MEDIUM</span></label>
+        <label><input type="radio" name="diff" value="smart" checked><span>HARD</span></label>
+      </div>
+
+      <h3>POINTS TO WIN</h3>
+      <div class="seg" data-group="target">
+        <label><input type="radio" name="target" value="3"><span>3</span></label>
+        <label><input type="radio" name="target" value="6" checked><span>6</span></label>
+        <label><input type="radio" name="target" value="10"><span>10</span></label>
+      </div>
+
+      <details class="more">
+        <summary>Seats &amp; options</summary>
+        <div id="seatRows"></div>
+        <div class="opts">
+          <label>Pace
+            <select id="optSpeed">
+              <option value="350">Quick</option>
+              <option value="800">Normal</option>
+              <option value="1400">Relaxed</option>
+            </select>
+          </label>
+          <button type="button" id="btnPreview" class="linkish">Preview the slam</button>
+        </div>
+      </details>
+
+      <div class="modal-actions center"><button type="submit" class="btn primary big">START</button></div>
+    </form>
+  </div>
+
+  <!-- Shared SVG defs for the see-through hand -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ghostEdge" x="-25%" y="-25%" width="150%" height="150%">
+        <feComponentTransfer in="SourceGraphic" result="body"><feFuncA type="linear" slope="0.2"/></feComponentTransfer>
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="dil"/>
+        <feComposite in="dil" in2="SourceAlpha" operator="out" result="ring"/>
+        <feGaussianBlur in="ring" stdDeviation="0.6" result="ringSoft"/>
+        <feFlood flood-color="#eef8ff" flood-opacity="0.9"/>
+        <feComposite in2="ringSoft" operator="in" result="edge"/>
+        <feGaussianBlur in="ring" stdDeviation="7" result="glowBlur"/>
+        <feFlood flood-color="#bfe3ff" flood-opacity="0.5"/>
+        <feComposite in2="glowBlur" operator="in" result="glow"/>
+        <!-- thin dark rim so the outline still reads over ivory dominoes -->
+        <feMorphology in="SourceAlpha" operator="dilate" radius="3.6" result="dil2"/>
+        <feComposite in="dil2" in2="dil" operator="out" result="ring2"/>
+        <feGaussianBlur in="ring2" stdDeviation="0.8" result="ring2Soft"/>
+        <feFlood flood-color="#0d2233" flood-opacity="0.45"/>
+        <feComposite in2="ring2Soft" operator="in" result="darkEdge"/>
+        <feMerge><feMergeNode in="glow"/><feMergeNode in="darkEdge"/><feMergeNode in="body"/><feMergeNode in="edge"/></feMerge>
+      </filter>
+      <linearGradient id="armFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.7" stop-color="#fff"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="armMask"><rect width="240" height="320" fill="url(#armFade)"/></mask>
+    </defs>
+  </svg>
+
+  <script src="js/engine.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
