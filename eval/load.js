@@ -1,9 +1,4 @@
-/* Loads the browser game engine and AI into Node, so the tests and the
- * evaluation run exactly the code the web page runs.
- *
- * seed(n) swaps Math.random for a seeded generator (mulberry32), which makes
- * every deal and every AI decision reproducible.
- */
+/* Loads the game code into Node. seed(n) makes deals and AI choices repeatable. */
 'use strict';
 const path = require('path');
 

@@ -25,15 +25,15 @@ Four-player Jamaican dominoes in the browser, with an AI that guesses the hidden
 
 | Matchup | Win rate | 95% CI |
 |---|---:|---|
-| Hard vs Medium (baseline) | 75.4% | 74.1–76.7% |
-| Hard vs Easy | 73.8% | 72.5–75.1% |
-| Hard vs Heuristic | 68.8% | 67.4–70.2% |
+| Hard vs Medium (baseline) | 73.4% | 72.1–74.7% |
+| Hard vs Easy | 73.3% | 72.0–74.6% |
+| Hard vs Heuristic | 66.7% | 65.3–68.1% |
 
 Full tables: [eval/results.md](eval/results.md), [eval/results-more.md](eval/results-more.md).
 
 ## Code sources
 
-- Claude Code was used to assist with code correctness, test validation and summaries
+- Claude Code was used to assist with code correctness, test validation and summaries, and stylesheet.
 - No third-party libraries.
 - Fonts: Fira Sans Condensed and Lilita One (Google Fonts, SIL Open Font License).
 - Random number generator: mulberry32 (public domain), in `eval/load.js`.

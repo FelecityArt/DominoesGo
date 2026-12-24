@@ -1,10 +1,5 @@
-/* Where Hard wins and loses: the numbers behind "When Hard loses" in the walkthrough.
- *
- *   node eval/losses.js [deals] [opponent: medium | easy]
- *
- * Same method as eval/evaluate.js: deals seeded from 1000 upward, each played twice
- * with the sides swapped, Hard making 300 guesses per move. So the win and loss
- * totals here match the matching row of eval/results.md. Prints to the screen only.
+/* Shows when and how Hard loses.
+ *   node eval/losses.js [deals] [medium|easy]
  */
 'use strict';
 const { DG, seed } = require('./load');

@@ -1,16 +1,5 @@
-/* DominoesGo — AI players
- *
- *  random : any legal move
- *  greedy : always the heaviest playable tile (baseline)
- *  heuristic : the move that leaves the most playable tiles next (evaluation only)
- *  smart  : Bayesian hand inference + Monte Carlo search
- *     1. Every knock tells the table that player holds neither end number.
- *        Those "voids" are the evidence; the posterior over hidden hands is
- *        uniform over every deal consistent with them.
- *     2. Sample deals from that posterior (determinization).
- *     3. For each legal move, play the rest of the hand out in every guess
- *        of who has what with a heuristic policy, and keep the move with the best
- *        average result for this seat's side.
+/* AI players: random, greedy (heaviest tile), heuristic (evaluation only),
+ * and smart (guesses hidden hands from knocks, then Monte Carlo playouts).
  */
 (function () {
   'use strict';

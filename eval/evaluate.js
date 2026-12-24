@@ -1,16 +1,5 @@
-/* DominoesGo evaluation: the Hard AI (Bayesian inference + Monte Carlo search)
- * against simpler players.
- *
- *   node eval/evaluate.js [deals] [guesses per decision] [set]
- *
- *   set "main" (default): the four original matchups  -> eval/results.json, results.md
- *   set "more": Heuristic and the guess-count test     -> eval/results-more.json, results-more.md
- *
- * Format: partners (seats 0 & 2 vs 1 & 3). "Duplicate" scoring: each deal is
- * played twice with the same cards and the two sides swapped, so the luck of
- * the deal cancels out. Every hand is a fresh deal led by whoever holds 6|6.
- * Deals used here are seeded from 1000 upward and are never used to tune the
- * AI (the AI has no trained parameters; its heuristics were fixed beforehand).
+/* Plays Hard against simpler players, each deal twice with sides swapped.
+ *   node eval/evaluate.js [deals] [guesses] [main|more]
  */
 'use strict';
 const fs = require('fs');

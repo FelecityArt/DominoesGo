@@ -1,15 +1,4 @@
-/* DominoesGo — game engine (Jamaican house rules)
- *
- * House rules:
- *  - Double-six set, four players, 7 dominoes each, no boneyard.
- *  - Every hand: whoever holds 6|6 must lead it.
- *  - A player who cannot play must knock (pass).
- *  - First to play all their dominoes wins the hand ("domino!").
- *  - Blocked game (nobody can play): lowest pip count wins.
- *    A tie between opposing sides scores nothing.
- *  - Each hand won is one point; first to 6 takes the match.
- *  - Partner mode: seats 0 & 2 vs seats 1 & 3. Solo mode: every seat for itself.
- */
+/* Game engine: Jamaican house rules. */
 (function () {
   'use strict';
   const DG = (window.DG = window.DG || {});
